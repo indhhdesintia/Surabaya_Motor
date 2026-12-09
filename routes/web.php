@@ -7,6 +7,8 @@ Route::get('/', function () {
     return view('frontend.index');
 })->name('home');
 
+// Fitur Autentikasi Login - Surabaya Motor
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
