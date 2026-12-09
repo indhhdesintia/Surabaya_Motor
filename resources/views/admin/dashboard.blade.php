@@ -127,9 +127,9 @@
         <button onclick="confirmResetDemo()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors flex items-center justify-center gap-2">
           <i class="fa-solid fa-rotate-left"></i> Sinkronkan Ulang 18 Item Awal
         </button>
-      <a href="{{ route('home') }}" class="w-full py-2.5 px-3 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold text-xs transition-colors flex items-center justify-center gap-2">
-  <i class="fa-solid fa-globe"></i> Lihat Website Profil
-</a>
+        <a href="{{ route('home') }}" class="w-full py-2.5 px-3 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+          <i class="fa-solid fa-globe"></i> Lihat Website Profil
+        </a>
       </div>
     </aside>
 
@@ -217,7 +217,7 @@
             </div>
           </div>
 
-          <!-- Notifikasi Stok Menipis (Harapan Pemilik untuk Suplai Antar Cabang) -->
+          <!-- Notifikasi Stok Menipis -->
           <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
@@ -262,7 +262,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 2: MANAJEMEN INVENTORY (18 BARANG ASLI + TAMBAH BARANG BARU)    -->
+      <!-- TAB 2: MANAJEMEN INVENTORY                                          -->
       <!-- =================================================================== -->
       <section id="tab-inventory" class="tab-content hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -353,7 +353,6 @@
               </div>
 
               <div class="p-5 space-y-4">
-                <!-- Mode Transaksi: Beli + Pasang di Bengkel vs Beli Bawa Pulang -->
                 <div>
                   <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Jenis Layanan Pelanggan</label>
                   <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
@@ -366,7 +365,6 @@
                   </div>
                 </div>
 
-                <!-- Pilihan Ongkos Kampas Belakang (Jika ada kampas belakang di keranjang) -->
                 <div id="kampas-fee-selector" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200">
                   <label class="block text-[11px] font-bold text-amber-900 mb-1">Ongkos Pasang Kampas Belakang (Tergantung Motor):</label>
                   <select id="kampas-rear-fee" onchange="renderPOSCart()" class="w-full px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold">
@@ -381,7 +379,7 @@
                     <input type="text" id="pos-customer-name" placeholder="Pelanggan Umum" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-orange-500">
                   </div>
                   <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">No. WhatsApp (Opsional)</label>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">No. WhatsApp Pelanggan</label>
                     <input type="tel" id="pos-customer-wa" placeholder="0821xxxx" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-orange-500">
                   </div>
                 </div>
@@ -423,7 +421,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 4: WORK ORDER SERVIS BENGKEL (5 MEKANIK ASLI)                   -->
+      <!-- TAB 4: WORK ORDER SERVIS BENGKEL                                    -->
       <!-- =================================================================== -->
       <section id="tab-service" class="tab-content hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -625,7 +623,7 @@
         <div class="text-center border-b-2 border-dashed border-slate-300 pb-3">
           <h2 class="font-sans font-extrabold text-lg text-slate-900 tracking-tight">SURABAYA MOTOR</h2>
           <p class="text-[11px] text-slate-500">Pusat Servis & Suku Cadang Motor Ende</p>
-          <p class="text-[10px] text-slate-400">Jl. Gatot Subroto, Ende Timur | WA: 0821-4402-1927</p>
+          <p class="text-[10px] text-slate-400">Jl. Gatot Subroto, Ende Timur | WA: +62 812-4641-5343</p>
         </div>
         <div id="receipt-meta" class="space-y-1 text-[11px] border-b border-dashed border-slate-300 pb-2.5"></div>
         <div id="receipt-items" class="space-y-2 border-b border-dashed border-slate-300 pb-3"></div>
@@ -666,9 +664,6 @@
     <span id="toast-msg">Berhasil disimpan!</span>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC (18 ITEM ASLI + ONGKOS PASANG + 5 MEKANIK)           -->
-  <!-- ===================================================================== -->
   <script>
     const STORAGE_KEYS = {
       INVENTORY: 'sm_ende_inventory_v2',
@@ -676,9 +671,7 @@
       TRANSACTIONS: 'sm_ende_transactions_v2'
     };
 
-    // 18 Daftar Barang Resmi Pemilik Surabaya Motor
     const INITIAL_INVENTORY = [
-      // OLI (+3.000 ongkos)
       { id: 1, sku: 'SM-OLI-001', name: 'Yamalube 0,8L', category: 'Oli', price: 67000, installFee: 3000, stock: 24, minStock: 6, unit: 'Botol' },
       { id: 2, sku: 'SM-OLI-002', name: 'Yamalube 1 Liter', category: 'Oli', price: 82000, installFee: 3000, stock: 20, minStock: 5, unit: 'Botol' },
       { id: 3, sku: 'SM-OLI-003', name: 'Yamalube Matic', category: 'Oli', price: 67000, installFee: 3000, stock: 30, minStock: 8, unit: 'Botol' },
@@ -690,18 +683,12 @@
       { id: 9, sku: 'SM-OLI-009', name: 'Mesran 0,8L', category: 'Oli', price: 55000, installFee: 3000, stock: 20, minStock: 5, unit: 'Botol' },
       { id: 10, sku: 'SM-OLI-010', name: 'Prima XP', category: 'Oli', price: 65000, installFee: 3000, stock: 4, minStock: 5, unit: 'Botol' },
       { id: 11, sku: 'SM-OLI-011', name: 'Enduro Racing', category: 'Oli', price: 82000, installFee: 3000, stock: 12, minStock: 4, unit: 'Botol' },
-
-      // BAN DALAM (+10.000 ongkos)
       { id: 12, sku: 'SM-BAN-012', name: 'Ban Dalam Aspira', category: 'Ban Dalam', price: 40000, installFee: 10000, stock: 25, minStock: 8, unit: 'Pcs' },
       { id: 13, sku: 'SM-BAN-013', name: 'Ban Dalam IRC', category: 'Ban Dalam', price: 45000, installFee: 10000, stock: 5, minStock: 8, unit: 'Pcs' },
-
-      // KAMPAS BELAKANG (+10.000 - 15.000 ongkos)
       { id: 14, sku: 'SM-KMP-014', name: 'Kampas Belakang Kinoyama (Yamaha)', category: 'Kampas Belakang', price: 40000, installFee: 10000, stock: 12, minStock: 4, unit: 'Set' },
       { id: 15, sku: 'SM-KMP-015', name: 'Kampas Belakang Original YAMAHA', category: 'Kampas Belakang', price: 50000, installFee: 10000, stock: 3, minStock: 4, unit: 'Set' },
       { id: 16, sku: 'SM-KMP-016', name: 'Kampas Belakang Kinoyama (Honda)', category: 'Kampas Belakang', price: 35000, installFee: 10000, stock: 15, minStock: 4, unit: 'Set' },
       { id: 17, sku: 'SM-KMP-017', name: 'Kampas Belakang Original HONDA', category: 'Kampas Belakang', price: 40000, installFee: 10000, stock: 10, minStock: 4, unit: 'Set' },
-
-      // KAMPAS DEPAN (+10.000 ongkos)
       { id: 18, sku: 'SM-KMP-018', name: 'Kampas Depan Kinoyama (Semua Motor)', category: 'Kampas Depan', price: 25000, installFee: 10000, stock: 30, minStock: 10, unit: 'Set' }
     ];
 
@@ -709,7 +696,7 @@
       {
         id: 'WO-2026-001',
         customer: 'Andi Rahmat',
-        wa: '6282144021927',
+        wa: '082144021927',
         bike: 'Honda Vario 125',
         plate: 'EB 4521 A',
         mechanic: 'Mas Omas (Kepala Teknik)',
@@ -726,7 +713,7 @@
       {
         id: 'WO-2026-002',
         customer: 'Dimas Pratama',
-        wa: '6285712345678',
+        wa: '085712345678',
         bike: 'Yamaha Mio M3',
         plate: 'EB 3319 X',
         mechanic: 'Mas Maher (Mekanik Umum)',
@@ -772,6 +759,16 @@
 
     function formatShortTime(isoString) {
       return new Date(isoString).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WITA';
+    }
+
+    function normalizeCustomerWa(rawWa) {
+      if (!rawWa) return '';
+      let digits = String(rawWa).replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      }
+      return digits;
     }
 
     function isToday(isoString) {
@@ -852,7 +849,6 @@
       document.getElementById('sidebar-active-service-badge').textContent = activeSrvCount;
     }
 
-    // ================= DASHBOARD =================
     function renderDashboard() {
       const todayTrx = transactions.filter(t => isToday(t.date));
       const todayRevenue = todayTrx.reduce((sum, t) => sum + t.total, 0);
@@ -916,7 +912,6 @@
       `).join('');
     }
 
-    // ================= INVENTORY =================
     function renderInventory() {
       const search = document.getElementById('inv-search').value.toLowerCase().trim();
       const catFilter = document.getElementById('inv-cat-filter').value;
@@ -1040,7 +1035,6 @@
       document.body.removeChild(link);
     }
 
-    // ================= POS KASIR =================
     function setPOSServiceMode(withInstall) {
       posWithInstall = withInstall;
       document.getElementById('btn-mode-install').className = withInstall ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-orange-600 shadow-sm' : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600';
@@ -1228,7 +1222,6 @@
       openTransactionReceipt(trxId);
     }
 
-    // ================= WORK ORDER SERVIS =================
     function setServiceFilter(status) {
       serviceFilter = status;
       document.querySelectorAll('.srv-filter-btn').forEach(btn => {
@@ -1406,13 +1399,18 @@
       openServiceReceipt(srvId);
     }
 
-    // ================= NOTA DIGITAL =================
+    // ================= NOTA DIGITAL & KIRIM BUKTI KE NO. WA PELANGGAN =================
     function openTransactionReceipt(trxId) {
       const trx = transactions.find(t => t.id === trxId);
+      if (!trx) return;
+
+      const dateStr = `${new Date(trx.date).toLocaleDateString('id-ID')} ${formatShortTime(trx.date)}`;
+
       document.getElementById('receipt-meta').innerHTML = `
         <div class="flex justify-between"><span>No. Nota:</span><span class="font-bold">${trx.id}</span></div>
-        <div class="flex justify-between"><span>Tanggal:</span><span>${new Date(trx.date).toLocaleDateString('id-ID')} ${formatShortTime(trx.date)}</span></div>
+        <div class="flex justify-between"><span>Tanggal:</span><span>${dateStr}</span></div>
         <div class="flex justify-between"><span>Pelanggan:</span><span>${trx.customer}</span></div>
+        <div class="flex justify-between"><span>No. WA:</span><span>${trx.wa || '-'}</span></div>
       `;
       document.getElementById('receipt-items').innerHTML = trx.items.map(i => `
         <div><div class="font-bold">${i.name}</div><div class="flex justify-between"><span>${i.qty} x ${formatRupiah(i.price)}</span><span>${formatRupiah(i.qty * i.price)}</span></div></div>
@@ -1423,32 +1421,84 @@
         <div class="flex justify-between"><span>Kembalian</span><span>${formatRupiah(trx.change)}</span></div>
       `;
       document.getElementById('receipt-wa-btn').onclick = () => {
-        let msg = `*NOTA DIGITAL SURABAYA MOTOR ENDE*\nNo: ${trx.id}\nPelanggan: ${trx.customer}\n------------------------\n` +
-                  trx.items.map(i => `• ${i.name} (${i.qty}x) = ${formatRupiah(i.qty * i.price)}`).join('\n') +
-                  `\n------------------------\n*TOTAL: ${formatRupiah(trx.total)}*\nTerima kasih!`;
-        window.open(`https://wa.me/${trx.wa ? trx.wa.replace(/[^0-9]/g, '') : ''}?text=${encodeURIComponent(msg)}`, '_blank');
+        const customerWa = normalizeCustomerWa(trx.wa);
+        if (!customerWa) {
+          showToast('Nomor WhatsApp pelanggan belum terisi!', true);
+          return;
+        }
+
+        const itemLines = trx.items.map((i, idx) =>
+          `${idx + 1}. *${i.name}* (${i.qty} x ${formatRupiah(i.price)}) = *${formatRupiah(i.qty * i.price)}*`
+        ).join('\n');
+
+        const msg =
+          `*BUKTI NOTA TRANSAKSI - SURABAYA MOTOR*\n` +
+          `Jl. Gatot Subroto, Ende Timur\n` +
+          `--------------------------------\n` +
+          `No. Nota  : *${trx.id}*\n` +
+          `Tanggal   : ${dateStr}\n` +
+          `Pelanggan : ${trx.customer}\n` +
+          `No. WA    : ${trx.wa}\n` +
+          `--------------------------------\n` +
+          `${itemLines}\n` +
+          `--------------------------------\n` +
+          `*TOTAL BAYAR : ${formatRupiah(trx.total)}*\n` +
+          `Tunai       : ${formatRupiah(trx.cash)}\n` +
+          `Kembalian   : ${formatRupiah(trx.change)}\n` +
+          `--------------------------------\n` +
+          `Terima kasih atas kunjungan Anda!`;
+
+        window.open(`https://wa.me/${customerWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       };
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
 
     function openServiceReceipt(srvId) {
       const srv = services.find(s => s.id === srvId);
+      if (!srv) return;
+
       const total = srv.serviceFee + srv.parts.reduce((sum, p) => sum + (p.price * p.qty), 0);
       document.getElementById('receipt-meta').innerHTML = `
         <div class="flex justify-between"><span>Work Order:</span><span class="font-bold">${srv.id}</span></div>
         <div class="flex justify-between"><span>Pelanggan:</span><span>${srv.customer} (${srv.plate})</span></div>
         <div class="flex justify-between"><span>Mekanik:</span><span>${srv.mechanic}</span></div>
+        <div class="flex justify-between"><span>No. WA:</span><span>${srv.wa || '-'}</span></div>
       `;
       document.getElementById('receipt-items').innerHTML = `
         <div><div class="font-bold">${srv.serviceDesc}</div><div class="flex justify-between"><span>1 Jasa</span><span>${formatRupiah(srv.serviceFee)}</span></div></div>
         ` + srv.parts.map(p => `<div><div class="font-bold">${p.name}</div><div class="flex justify-between"><span>${p.qty}x</span><span>${formatRupiah(p.qty * p.price)}</span></div></div>`).join('');
-      document.getElementById('receipt-totals').innerHTML = `<div class="flex justify-between font-bold text-sm"><span>TOTAL TAGIHAN</span><span>${formatRupiah(total)}</span></div>`;
+      document.getElementById('receipt-totals').innerHTML = `
+        <div class="flex justify-between font-bold text-sm"><span>TOTAL TAGIHAN</span><span>${formatRupiah(total)}</span></div>
+        <div class="flex justify-between"><span>Tunai</span><span>${formatRupiah(total)}</span></div>
+        <div class="flex justify-between"><span>Kembalian</span><span>${formatRupiah(0)}</span></div>
+      `;
       document.getElementById('receipt-wa-btn').onclick = () => {
-        let msg = `*NOTA SERVIS SURABAYA MOTOR ENDE*\nMotor: ${srv.bike} (${srv.plate})\nMekanik: ${srv.mechanic}\n------------------------\n` +
-                  `• ${srv.serviceDesc}: ${formatRupiah(srv.serviceFee)}\n` +
-                  srv.parts.map(p => `• ${p.name} (${p.qty}x): ${formatRupiah(p.qty * p.price)}`).join('\n') +
-                  `\n------------------------\n*TOTAL: ${formatRupiah(total)}*`;
-        window.open(`https://wa.me/${srv.wa.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+        const customerWa = normalizeCustomerWa(srv.wa);
+        if (!customerWa) {
+          showToast('Nomor WhatsApp pelanggan belum terisi!', true);
+          return;
+        }
+
+        const partLines = srv.parts.map((p, idx) =>
+          `${idx + 2}. *${p.name}* (${p.qty} x ${formatRupiah(p.price)}) = *${formatRupiah(p.qty * p.price)}*`
+        ).join('\n');
+
+        const msg =
+          `*BUKTI NOTA SERVIS - SURABAYA MOTOR*\n` +
+          `Jl. Gatot Subroto, Ende Timur\n` +
+          `--------------------------------\n` +
+          `Work Order : *${srv.id}*\n` +
+          `Pelanggan  : ${srv.customer} (${srv.plate})\n` +
+          `Motor      : ${srv.bike}\n` +
+          `Mekanik    : ${srv.mechanic}\n` +
+          `--------------------------------\n` +
+          `1. *${srv.serviceDesc}* = *${formatRupiah(srv.serviceFee)}*` +
+          (partLines ? `\n${partLines}` : '') +
+          `\n--------------------------------\n` +
+          `*TOTAL TAGIHAN : ${formatRupiah(total)}*\n` +
+          `Terima kasih atas kunjungan Anda!`;
+
+        window.open(`https://wa.me/${customerWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       };
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
