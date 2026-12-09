@@ -1,24 +1,29 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
 
-// 1. Halaman Web Profil Publik
 Route::get('/', function () {
     return view('frontend.index');
 })->name('home');
 
-// 2. Halaman Login Admin (Menampilkan Form)
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// 3. Proses Login (DIUBAH dari 'authenticate' menjadi 'login' sesuai AuthController Anda)
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// 4. Halaman Dashboard Sistem Operasional & Kasir Admin
-// Tambahkan middleware 'auth' jika ingin halamannya diproteksi
-Route::get('/admin/dashboard', function () {
-    return view('admin.dashboard'); // Sesuaikan path view dashboard Anda
-})->name('dashboard')->middleware('auth');
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('admin.dashboard');
+        })->name('dashboard');
+    });
 
-// 5. Logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::middleware('role:staff,admin')->prefix('staff')->name('staff.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('staff.dashboard');
+        })->name('dashboard');
+    });
+});
