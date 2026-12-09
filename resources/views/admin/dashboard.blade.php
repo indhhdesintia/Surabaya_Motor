@@ -127,9 +127,9 @@
         <button onclick="confirmResetDemo()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors flex items-center justify-center gap-2">
           <i class="fa-solid fa-rotate-left"></i> Sinkronkan Ulang 18 Item Awal
         </button>
-        <a href="{{ url('/') }}" class="w-full py-2.5 px-3 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold text-xs transition-colors flex items-center justify-center gap-2">
-          <i class="fa-solid fa-globe"></i> Lihat Website Profil
-        </a>
+      <a href="{{ route('home') }}" class="w-full py-2.5 px-3 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+  <i class="fa-solid fa-globe"></i> Lihat Website Profil
+</a>
       </div>
     </aside>
 
