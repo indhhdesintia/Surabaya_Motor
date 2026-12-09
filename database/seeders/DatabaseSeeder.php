@@ -8,7 +8,6 @@ use App\Models\Category;
 use App\Models\Sparepart;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
@@ -43,7 +42,7 @@ class DatabaseSeeder extends Seeder
                 'branch_id' => $cabang1->id,
                 'name' => 'Owner Surabaya Motor',
                 'email' => 'admin@surabayamotor.local',
-                'password' => Hash::make('admin123'),
+                'password' => 'admin123',
                 'role' => 'admin',
             ]
         );
@@ -54,7 +53,7 @@ class DatabaseSeeder extends Seeder
                 'branch_id' => $cabang1->id,
                 'name' => 'Mas Omas (Kepala Teknik)',
                 'email' => 'staff@surabayamotor.local',
-                'password' => Hash::make('staff123'),
+                'password' => 'staff123',
                 'role' => 'staff',
             ]
         );
