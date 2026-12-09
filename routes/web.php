@@ -1,45 +1,57 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// Halaman Beranda Company Profile
 Route::get('/', function () {
     return view('frontend.index');
 })->name('home');
-HEAD
-Route::get('/login', function () {
+
+// Halaman Form Login Admin (selalu tampilkan form login & bersihkan sesi lama jika ada)
+Route::get('/login', function (Request $request) {
     if (Auth::check()) {
         Auth::logout();
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
     }
 
-    return app(AuthController::class)->showLoginForm();
+    return view('auth.login');
 })->name('login');
 
-Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
-=======
-// Fitur Autentikasi Login - Surabaya Motor
+// Proses Submit Login (Username & Password)
+Route::post('/login', function (Request $request) {
+    $credentials = $request->validate([
+        'username' => ['required', 'string'],
+        'password' => ['required', 'string'],
+    ]);
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-});
-origin/main
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        return redirect('/dashboard');
+    }
 
-    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
-    });
+    return back()->withErrors([
+        'username' => 'Username atau password salah.',
+    ])->onlyInput('username');
+})->name('login.post');
 
-    Route::middleware('role:staff,admin')->prefix('staff')->name('staff.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
-    });
-});
+// Halaman Dashboard Kasir & Operasional (wajib login)
+Route::get('/dashboard', function () {
+    if (view()->exists('admin.dashboard')) {
+        return view('admin.dashboard');
+    }
+
+    return view('dashboard');
+})->middleware('auth')->name('dashboard');
+
+// Proses Logout
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('login');
+})->name('logout');

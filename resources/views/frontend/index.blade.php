@@ -407,6 +407,31 @@
     </div>
   </section>
 
+  <!-- ================= MODAL BUKTI STRUK BOOKING ================= -->
+  <div id="booking-receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeBookingReceiptModal()" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="font-mono text-xs text-slate-800 space-y-3">
+        <div class="text-center border-b-2 border-dashed border-slate-300 pb-3">
+          <h3 class="font-sans font-extrabold text-lg text-slate-900">SURABAYA MOTOR</h3>
+          <p class="text-[11px] text-slate-500">Bukti Struk Booking Servis - Ende</p>
+        </div>
+        <div id="booking-receipt-body" class="space-y-1.5 text-[11px]"></div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+        <a id="booking-receipt-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center">
+          Buka WhatsApp
+        </a>
+        <button type="button" onclick="closeBookingReceiptModal()"
+                class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= DRAWER KERANJANG BELANJA ================= -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"></div>
@@ -447,7 +472,7 @@
 
 @push('scripts')
   <script>
-    const ADMIN_WA_NUMBER = "6282144021927";
+    const ADMIN_WA_NUMBER = "6282144780588";
 
     const products = [
       // OLI
@@ -485,6 +510,24 @@
       return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(number);
     }
 
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatWaNumber(rawNumber) {
+      let digits = String(rawNumber || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+      }
+      return digits.length >= 8 ? digits : "";
+    }
+
     function openCustomerModal(productId, actionType) {
       const product = products.find(p => p.id === productId);
       const modal = document.getElementById("customer-verify-modal");
@@ -497,7 +540,6 @@
 
       pendingAction = { productId, actionType };
 
-      // Selalu kosongkan input agar user wajib mengisi ulang setiap kali membuka pop-up
       nameInput.value = "";
       phoneInput.value = "";
 
@@ -556,7 +598,6 @@
       }
     }
 
-    // Selalu buka modal verifikasi setiap kali user klik + Daftar atau Tanya WA
     function handleProductAction(productId, actionType) {
       openCustomerModal(productId, actionType);
     }
@@ -769,6 +810,13 @@
       );
     }
 
+    function closeBookingReceiptModal() {
+      const modal = document.getElementById("booking-receipt-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
     function handleBookingSubmit(event) {
       event.preventDefault();
       const name = document.getElementById("book-name").value.trim();
@@ -778,22 +826,45 @@
       const date = document.getElementById("book-date").value;
       const time = document.getElementById("book-time").value;
       const notes = document.getElementById("book-notes").value.trim() || "-";
+      const bookingCode = "BKG-" + Date.now().toString().slice(-6);
+
+      const targetWa = formatWaNumber(wa) || ADMIN_WA_NUMBER;
 
       const message =
-        `Halo Admin *Surabaya Motor Ende*, saya ingin *Booking Servis Motor*:\n\n` +
+        `*BUKTI BOOKING SERVIS - SURABAYA MOTOR ENDE*\n` +
+        `--------------------------------\n` +
+        `• *Kode Booking:* ${bookingCode}\n` +
         `• *Nama:* ${name}\n` +
         `• *No. WA:* ${wa}\n` +
         `• *Jenis Motor:* ${bike}\n` +
         `• *Layanan:* ${service}\n` +
         `• *Jadwal:* ${date} pukul ${time}\n` +
-        `• *Keluhan/Catatan:* ${notes}\n\n` +
+        `• *Keluhan/Catatan:* ${notes}\n` +
+        `--------------------------------\n` +
         `Mohon konfirmasi antrean bengkel. Terima kasih!`;
 
-      window.open(
-        `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(message)}`;
+
+      const receiptBody = document.getElementById("booking-receipt-body");
+      const waLink = document.getElementById("booking-receipt-wa-link");
+      const modal = document.getElementById("booking-receipt-modal");
+
+      if (receiptBody && waLink && modal) {
+        receiptBody.innerHTML = `
+          <div class="flex justify-between"><span>Kode Booking:</span><strong>${escapeHtml(bookingCode)}</strong></div>
+          <div class="flex justify-between"><span>Nama:</span><strong>${escapeHtml(name)}</strong></div>
+          <div class="flex justify-between"><span>No. WA:</span><span>${escapeHtml(wa)}</span></div>
+          <div class="flex justify-between"><span>Motor:</span><span>${escapeHtml(bike)}</span></div>
+          <div class="flex justify-between"><span>Layanan:</span><span>${escapeHtml(service)}</span></div>
+          <div class="flex justify-between"><span>Jadwal:</span><span>${escapeHtml(date)} (${escapeHtml(time)})</span></div>
+          <div><span>Keluhan/Catatan:</span><p class="font-semibold text-slate-900 mt-0.5">${escapeHtml(notes)}</p></div>
+        `;
+        waLink.href = waUrl;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
     function toggleCartDrawer() {
@@ -816,6 +887,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeCustomerModal();
+        closeBookingReceiptModal();
       }
     });
 
@@ -830,3 +902,4 @@
       }
     });
   </script>
+@endpush

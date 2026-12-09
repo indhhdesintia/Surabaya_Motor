@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Sistem Operasional & Kasir - Surabaya Motor Ende</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -62,7 +63,7 @@
           <span class="text-[10px] text-slate-400 uppercase tracking-wider">Admin & Kasir Ende</span>
         </div>
       </div>
-      <button onclick="toggleSidebar()" class="p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white">
+      <button type="button" onclick="toggleSidebar()" class="p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white">
         <i class="fa-solid fa-bars text-lg"></i>
       </button>
     </header>
@@ -82,7 +83,7 @@
               <span class="text-[11px] text-slate-400 font-medium tracking-wider uppercase mt-1 block">Sistem Operasional</span>
             </div>
           </div>
-          <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
         </div>
@@ -90,12 +91,12 @@
         <nav class="p-4 space-y-1.5">
           <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Menu Utama</p>
           
-          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-semibold bg-orange-500 text-white shadow-lg shadow-orange-500/20 transition-all">
+          <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-semibold bg-orange-500 text-white shadow-lg shadow-orange-500/20 transition-all">
             <i class="fa-solid fa-chart-pie w-5 text-center"></i>
             <span>Dashboard Ringkasan</span>
           </button>
 
-          <button onclick="switchTab('inventory')" id="nav-inventory" class="nav-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+          <button type="button" onclick="switchTab('inventory')" id="nav-inventory" class="nav-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
             <div class="flex items-center gap-3">
               <i class="fa-solid fa-boxes-stacked w-5 text-center text-orange-400"></i>
               <span>Manajemen Inventory</span>
@@ -103,12 +104,12 @@
             <span id="sidebar-low-stock-badge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-red-500 text-white">0</span>
           </button>
 
-          <button onclick="switchTab('pos')" id="nav-pos" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+          <button type="button" onclick="switchTab('pos')" id="nav-pos" class="nav-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
             <i class="fa-solid fa-cash-register w-5 text-center text-emerald-400"></i>
             <span>Kasir Toko (POS)</span>
           </button>
 
-          <button onclick="switchTab('service')" id="nav-service" class="nav-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+          <button type="button" onclick="switchTab('service')" id="nav-service" class="nav-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
             <div class="flex items-center gap-3">
               <i class="fa-solid fa-screwdriver-wrench w-5 text-center text-blue-400"></i>
               <span>Servis & Work Order</span>
@@ -118,18 +119,24 @@
         </nav>
       </div>
 
-      <!-- Footer Sidebar: Reset Data & Logout -->
+      <!-- Footer Sidebar: Reset Data, Website Profil & Logout -->
       <div class="p-4 border-t border-slate-800/80 space-y-2.5">
         <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400">
           <strong class="text-orange-400 block mb-0.5"><i class="fa-solid fa-code-branch mr-1"></i>2 Cabang Ende</strong>
           Notifikasi stok menipis aktif untuk koordinasi suplai antar cabang.
         </div>
-        <button onclick="confirmResetDemo()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors flex items-center justify-center gap-2">
+        <button type="button" onclick="confirmResetDemo()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors flex items-center justify-center gap-2">
           <i class="fa-solid fa-rotate-left"></i> Sinkronkan Ulang 18 Item Awal
         </button>
         <a href="{{ route('home') }}" class="w-full py-2.5 px-3 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold text-xs transition-colors flex items-center justify-center gap-2">
           <i class="fa-solid fa-globe"></i> Lihat Website Profil
         </a>
+        <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-from-bracket"></i> Keluar (Logout)
+          </button>
+        </form>
       </div>
     </aside>
 
@@ -224,7 +231,7 @@
                 <h2 class="font-display font-bold text-lg text-slate-900">Notifikasi Stok Menipis</h2>
                 <p class="text-xs text-slate-500">Tanda untuk ambil stok dari cabang ke-2 sebelum habis</p>
               </div>
-              <button onclick="switchTab('inventory')" class="text-xs font-bold text-orange-600 hover:underline">Kelola Stok &rarr;</button>
+              <button type="button" onclick="switchTab('inventory')" class="text-xs font-bold text-orange-600 hover:underline">Kelola Stok &rarr;</button>
             </div>
             <div id="dashboard-low-stock-list" class="flex-1 space-y-3 overflow-y-auto max-h-64 pr-1"></div>
           </div>
@@ -238,8 +245,8 @@
               <p class="text-xs text-slate-500">Pencatatan otomatis untuk mencegah kesalahan hitung manual</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="switchTab('pos')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white text-xs font-bold transition-colors">+ Transaksi Kasir</button>
-              <button onclick="switchTab('service')" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors">+ Servis Baru</button>
+              <button type="button" onclick="switchTab('pos')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white text-xs font-bold transition-colors">+ Transaksi Kasir</button>
+              <button type="button" onclick="switchTab('service')" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors">+ Servis Baru</button>
             </div>
           </div>
 
@@ -289,10 +296,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="exportInventoryCSV()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 transition-colors flex items-center gap-2">
+            <button type="button" onclick="exportInventoryCSV()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 transition-colors flex items-center gap-2">
               <i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export CSV
             </button>
-            <button onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-500/20 transition-colors flex items-center gap-2">
+            <button type="button" onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-500/20 transition-colors flex items-center gap-2">
               <i class="fa-solid fa-plus"></i> Tambah Barang Baru
             </button>
           </div>
@@ -349,7 +356,7 @@
                   <h2 class="font-display font-bold text-base">Kasir Surabaya Motor</h2>
                   <p class="text-[11px] text-slate-400">Otomatis hitung harga barang + ongkos jasa</p>
                 </div>
-                <button onclick="clearPOSCart()" class="text-xs text-slate-400 hover:text-red-400 font-semibold">Kosongkan</button>
+                <button type="button" onclick="clearPOSCart()" class="text-xs text-slate-400 hover:text-red-400 font-semibold">Kosongkan</button>
               </div>
 
               <div class="p-5 space-y-4">
@@ -373,7 +380,7 @@
                   </select>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:flex-row sm:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Nama Pelanggan</label>
                     <input type="text" id="pos-customer-name" placeholder="Pelanggan Umum" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-orange-500">
@@ -411,7 +418,7 @@
                   </div>
                 </div>
 
-                <button onclick="processPOSTransaction()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2">
+                <button type="button" onclick="processPOSTransaction()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2">
                   <i class="fa-solid fa-receipt"></i> Selesaikan Transaksi & Cetak Nota
                 </button>
               </div>
@@ -426,13 +433,13 @@
       <section id="tab-service" class="tab-content hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-wrap gap-2">
-            <button onclick="setServiceFilter('Semua')" data-srv="Semua" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">Semua Work Order</button>
-            <button onclick="setServiceFilter('Menunggu')" data-srv="Menunggu" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Menunggu</button>
-            <button onclick="setServiceFilter('Dikerjakan')" data-srv="Dikerjakan" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sedang Dikerjakan</button>
-            <button onclick="setServiceFilter('Selesai')" data-srv="Selesai" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Selesai Servis</button>
-            <button onclick="setServiceFilter('Diambil')" data-srv="Diambil" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sudah Diambil</button>
+            <button type="button" onclick="setServiceFilter('Semua')" data-srv="Semua" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">Semua Work Order</button>
+            <button type="button" onclick="setServiceFilter('Menunggu')" data-srv="Menunggu" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Menunggu</button>
+            <button type="button" onclick="setServiceFilter('Dikerjakan')" data-srv="Dikerjakan" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sedang Dikerjakan</button>
+            <button type="button" onclick="setServiceFilter('Selesai')" data-srv="Selesai" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Selesai Servis</button>
+            <button type="button" onclick="setServiceFilter('Diambil')" data-srv="Diambil" class="srv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sudah Diambil</button>
           </div>
-          <button onclick="openServiceModal()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 shrink-0">
+          <button type="button" onclick="openServiceModal()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 shrink-0">
             <i class="fa-solid fa-plus"></i> Buat Work Order Servis Baru
           </button>
         </div>
@@ -451,7 +458,7 @@
     <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-5">
         <h3 id="item-modal-title" class="font-display font-extrabold text-xl text-slate-900">Tambah Barang Baru</h3>
-        <button onclick="closeItemModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+        <button type="button" onclick="closeItemModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -526,7 +533,7 @@
           <h3 id="service-modal-title" class="font-display font-extrabold text-xl text-slate-900">Work Order Servis Bengkel</h3>
           <p class="text-xs text-slate-500">Pilih mekanik Surabaya Motor, biaya jasa, serta barang yang digunakan</p>
         </div>
-        <button onclick="closeServiceModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+        <button type="button" onclick="closeServiceModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -635,14 +642,14 @@
       </div>
 
       <div class="mt-6 pt-4 border-t border-slate-200 grid grid-cols-2 gap-2.5 no-print">
-        <button onclick="window.print()" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2">
+        <button type="button" onclick="window.print()" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2">
           <i class="fa-solid fa-print"></i> Cetak / Print Nota
         </button>
-        <button id="receipt-wa-btn" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2">
+        <button type="button" id="receipt-wa-btn" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2">
           <i class="fa-brands fa-whatsapp text-base"></i> Kirim Nota WA
         </button>
       </div>
-      <button onclick="closeReceiptModal()" class="mt-2.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs no-print">Tutup</button>
+      <button type="button" onclick="closeReceiptModal()" class="mt-2.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs no-print">Tutup</button>
     </div>
   </div>
 
@@ -653,8 +660,8 @@
       <h3 class="font-display font-bold text-lg text-slate-900">Reset ke 18 Barang Awal?</h3>
       <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Data inventory akan disinkronkan ulang ke 18 daftar barang resmi pemilik Surabaya Motor.</p>
       <div class="mt-5 grid grid-cols-2 gap-2.5">
-        <button onclick="closeResetModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
-        <button onclick="executeResetDemo()" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Ya, Reset</button>
+        <button type="button" onclick="closeResetModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
+        <button type="button" onclick="executeResetDemo()" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Ya, Reset</button>
       </div>
     </div>
   </div>
@@ -785,17 +792,28 @@
       setTimeout(() => toast.classList.add('translate-y-12', 'opacity-0'), 3000);
     }
 
+    function safeParse(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
     function loadAllData() {
-      inventory = JSON.parse(localStorage.getItem(STORAGE_KEYS.INVENTORY)) || JSON.parse(JSON.stringify(INITIAL_INVENTORY));
-      services = JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || JSON.parse(JSON.stringify(INITIAL_SERVICES));
-      transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS)) || JSON.parse(JSON.stringify(INITIAL_TRANSACTIONS));
+      inventory = safeParse(STORAGE_KEYS.INVENTORY, INITIAL_INVENTORY);
+      services = safeParse(STORAGE_KEYS.SERVICES, INITIAL_SERVICES);
+      transactions = safeParse(STORAGE_KEYS.TRANSACTIONS, INITIAL_TRANSACTIONS);
       saveData();
     }
 
     function saveData() {
-      localStorage.setItem(STORAGE_KEYS.INVENTORY, JSON.stringify(inventory));
-      localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services));
-      localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
+      try {
+        localStorage.setItem(STORAGE_KEYS.INVENTORY, JSON.stringify(inventory));
+        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services));
+        localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
+      } catch (e) {}
       updateSidebarBadges();
     }
 
@@ -873,7 +891,7 @@
               <h4 class="font-bold text-xs text-slate-900 mt-0.5">${item.name}</h4>
               <p class="text-[11px] text-slate-500 mt-0.5">Sisa: <strong class="text-red-600">${item.stock} ${item.unit}</strong> (Min: ${item.minStock})</p>
             </div>
-            <button onclick="quickAdjustStock(${item.id}, 5)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-orange-500 text-white text-[11px] font-bold shrink-0 transition-colors">
+            <button type="button" onclick="quickAdjustStock(${item.id}, 5)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-orange-500 text-white text-[11px] font-bold shrink-0 transition-colors">
               +5 Suplai Cabang
             </button>
           </div>
@@ -906,7 +924,7 @@
           <td class="py-3.5 px-4 font-medium text-slate-800 text-xs">${trx.customer}</td>
           <td class="py-3.5 px-4 font-bold text-slate-900 text-xs">${formatRupiah(trx.total)}</td>
           <td class="py-3.5 px-4 text-right">
-            <button onclick="openTransactionReceipt('${trx.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"><i class="fa-solid fa-receipt mr-1"></i> Nota</button>
+            <button type="button" onclick="openTransactionReceipt('${trx.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"><i class="fa-solid fa-receipt mr-1"></i> Nota</button>
           </td>
         </tr>
       `).join('');
@@ -939,15 +957,15 @@
             <td class="py-3.5 px-4 text-xs font-semibold text-orange-600">+ ${feeText}</td>
             <td class="py-3.5 px-4 text-center">
               <div class="inline-flex items-center gap-1.5 bg-slate-100 rounded-lg p-1 border border-slate-200">
-                <button onclick="quickAdjustStock(${item.id}, -1)" class="w-6 h-6 rounded bg-white hover:bg-red-500 hover:text-white text-slate-700 font-bold text-xs">-</button>
+                <button type="button" onclick="quickAdjustStock(${item.id}, -1)" class="w-6 h-6 rounded bg-white hover:bg-red-500 hover:text-white text-slate-700 font-bold text-xs">-</button>
                 <span class="w-14 text-center font-bold text-xs text-slate-900">${item.stock} <span class="text-[10px] font-normal text-slate-500">${item.unit}</span></span>
-                <button onclick="quickAdjustStock(${item.id}, 1)" class="w-6 h-6 rounded bg-white hover:bg-emerald-500 hover:text-white text-slate-700 font-bold text-xs">+</button>
+                <button type="button" onclick="quickAdjustStock(${item.id}, 1)" class="w-6 h-6 rounded bg-white hover:bg-emerald-500 hover:text-white text-slate-700 font-bold text-xs">+</button>
               </div>
             </td>
             <td class="py-3.5 px-4">${statusBadge}</td>
             <td class="py-3.5 px-4 text-right space-x-1">
-              <button onclick="openItemModal(${item.id})" class="p-2 rounded-lg bg-slate-100 hover:bg-orange-500 text-slate-600 hover:text-white" title="Edit"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
-              <button onclick="deleteInventoryItem(${item.id})" class="p-2 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white" title="Hapus"><i class="fa-solid fa-trash text-xs"></i></button>
+              <button type="button" onclick="openItemModal(${item.id})" class="p-2 rounded-lg bg-slate-100 hover:bg-orange-500 text-slate-600 hover:text-white" title="Edit"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+              <button type="button" onclick="deleteInventoryItem(${item.id})" class="p-2 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-600 hover:text-white" title="Hapus"><i class="fa-solid fa-trash text-xs"></i></button>
             </td>
           </tr>
         `;
@@ -1146,9 +1164,9 @@
               </p>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="updatePOSCartQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white border text-xs font-bold">-</button>
+              <button type="button" onclick="updatePOSCartQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white border text-xs font-bold">-</button>
               <span class="w-5 text-center text-xs font-bold">${c.qty}</span>
-              <button onclick="updatePOSCartQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white border text-xs font-bold">+</button>
+              <button type="button" onclick="updatePOSCartQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white border text-xs font-bold">+</button>
             </div>
           </div>
         `;
@@ -1271,10 +1289,10 @@
 
             <div class="mt-4 pt-3 border-t space-y-2">
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openServiceModal('${srv.id}')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">Edit / Tambah Part</button>
-                <button onclick="openServiceReceipt('${srv.id}')" class="py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-xs">Nota / WA</button>
+                <button type="button" onclick="openServiceModal('${srv.id}')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">Edit / Tambah Part</button>
+                <button type="button" onclick="openServiceReceipt('${srv.id}')" class="py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-xs">Nota / WA</button>
               </div>
-              ${srv.status !== 'Diambil' ? `<button onclick="completeAndPayService('${srv.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold text-xs">Selesai & Masuk Omzet</button>` : ''}
+              ${srv.status !== 'Diambil' ? `<button type="button" onclick="completeAndPayService('${srv.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold text-xs">Selesai & Masuk Omzet</button>` : ''}
             </div>
           </div>
         `;
@@ -1399,7 +1417,6 @@
       openServiceReceipt(srvId);
     }
 
-    // ================= NOTA DIGITAL & KIRIM BUKTI KE NO. WA PELANGGAN =================
     function openTransactionReceipt(trxId) {
       const trx = transactions.find(t => t.id === trxId);
       if (!trx) return;
