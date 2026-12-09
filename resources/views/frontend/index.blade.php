@@ -524,8 +524,10 @@
       if (!digits) return "";
       if (digits.startsWith("0")) {
         digits = "62" + digits.slice(1);
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
       }
-      return digits.length >= 8 ? digits : "";
+      return digits.length >= 9 ? digits : "";
     }
 
     function openCustomerModal(productId, actionType) {
@@ -828,8 +830,6 @@
       const notes = document.getElementById("book-notes").value.trim() || "-";
       const bookingCode = "BKG-" + Date.now().toString().slice(-6);
 
-      const targetWa = formatWaNumber(wa) || ADMIN_WA_NUMBER;
-
       const message =
         `*BUKTI BOOKING SERVIS - SURABAYA MOTOR ENDE*\n` +
         `--------------------------------\n` +
@@ -843,7 +843,7 @@
         `--------------------------------\n` +
         `Mohon konfirmasi antrean bengkel. Terima kasih!`;
 
-      const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(message)}`;
+      const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
 
       const receiptBody = document.getElementById("booking-receipt-body");
       const waLink = document.getElementById("booking-receipt-wa-link");
