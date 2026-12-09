@@ -8,6 +8,8 @@ Route::get('/', function () {
     return view('frontend.index');
 })->name('home');
 
+// Fitur Autentikasi Login - Surabaya Motor
+
 // 2. Halaman Login Admin (Menampilkan Form)
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 
