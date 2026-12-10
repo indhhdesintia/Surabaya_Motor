@@ -11,7 +11,6 @@
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Hero Text -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/90 border border-slate-700 text-orange-400 text-xs sm:text-sm font-semibold">
             <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
@@ -26,7 +25,6 @@
             <strong>Surabaya Motor</strong> melayani berbagai jenis perbaikan dan perawatan sepeda motor harian—mulai dari ganti oli, ban dalam, kampas rem, kelistrikan, pengapian, hingga perbaikan mesin secara menyeluruh dengan pengerjaan cepat dan stok suku cadang lengkap.
           </p>
 
-          <!-- CTA Buttons -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
             <a href="#booking" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-base shadow-lg shadow-orange-500/30 transition-all flex items-center justify-center gap-2">
               <i class="fa-solid fa-calendar-check"></i>
@@ -38,7 +36,6 @@
             </a>
           </div>
 
-          <!-- Quick Stats -->
           <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
             <div>
               <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">2003</p>
@@ -55,7 +52,6 @@
           </div>
         </div>
 
-        <!-- Hero Visual Card -->
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-2xl">
             <img
@@ -122,7 +118,6 @@
       </div>
     </div>
 
-    <!-- Profil 5 Mekanik Surabaya Motor -->
     <div class="text-center max-w-3xl mx-auto mb-12">
       <span class="text-orange-600 font-bold text-xs uppercase tracking-widest bg-orange-100 px-3.5 py-1.5 rounded-full">Tim Ahli Bengkel</span>
       <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Kenali Tim Mekanik Surabaya Motor</h2>
@@ -288,7 +283,6 @@
         </div>
       </div>
 
-      <!-- Filter Tabs -->
       <div class="flex flex-wrap gap-2.5 mb-8" id="category-filters">
         <button type="button" onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition-all">
           Semua Produk (18)
@@ -307,10 +301,8 @@
         </button>
       </div>
 
-      <!-- Product Grid -->
       <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
 
-      <!-- Empty State -->
       <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
         <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
         <h3 class="text-lg font-bold text-slate-800">Barang tidak ditemukan</h3>
@@ -369,7 +361,7 @@
                     <option value="Ganti Oli Mesin (+Ongkos Rp 3.000)">Ganti Oli Mesin (+Ongkos Rp 3.000)</option>
                     <option value="Ganti Ban Dalam / Tambal Ban (+Ongkos Rp 10.000)">Ganti Ban Dalam / Tambal Ban (+Ongkos Rp 10.000)</option>
                     <option value="Ganti Kampas Rem Depan / Belakang">Ganti Kampas Rem Depan / Belakang</option>
-                    <option value="Servis Ringan & Perawatan Harian">Servis Ringan & Perawatan Harian</option>
+                    <option value="Servis Ringan & Perawatan Harian">Servis Ringan &amp; Perawatan Harian</option>
                     <option value="Perbaikan Mesin / Kelistrikan / Pengapian">Perbaikan Mesin / Kelistrikan / Pengapian</option>
                   </select>
                 </div>
@@ -446,7 +438,6 @@
         </button>
       </div>
 
-      <!-- Pilihan Pasang di Bengkel -->
       <div class="px-6 py-3 bg-orange-50 border-b border-orange-200 flex items-center justify-between">
         <label for="include-install-toggle" class="text-xs font-bold text-slate-800 cursor-pointer flex items-center gap-2">
           <input type="checkbox" id="include-install-toggle" onchange="updateCartUI()" checked class="w-4 h-4 accent-orange-500 rounded">
@@ -475,7 +466,6 @@
     const ADMIN_WA_NUMBER = "6282144780588";
 
     const products = [
-      // OLI
       { id: 1, name: "Yamalube 0,8L", category: "Oli", price: 67000, installFee: 3000, installLabel: "+Ongkos Rp 3.000", unit: "Botol", badge: "Oli Yamaha", icon: "fa-oil-can", desc: "Oli mesin original Yamaha ukuran 0,8 Liter untuk mesin harian." },
       { id: 2, name: "Yamalube 1 Liter", category: "Oli", price: 82000, installFee: 3000, installLabel: "+Ongkos Rp 3.000", unit: "Botol", badge: "Oli Yamaha", icon: "fa-oil-can", desc: "Oli mesin original Yamaha ukuran 1 Liter untuk performa stabil." },
       { id: 3, name: "Yamalube Matic", category: "Oli", price: 67000, installFee: 3000, installLabel: "+Ongkos Rp 3.000", unit: "Botol", badge: "Oli Matic", icon: "fa-oil-can", desc: "Pelumas khusus motor matic Yamaha agar tarikan halus." },
@@ -487,24 +477,18 @@
       { id: 9, name: "Mesran 0,8L", category: "Oli", price: 55000, installFee: 3000, installLabel: "+Ongkos Rp 3.000", unit: "Botol", badge: "Pertamina", icon: "fa-oil-can", desc: "Oli Pertamina Mesran ukuran 0,8 Liter." },
       { id: 10, name: "Prima XP", category: "Oli", price: 65000, installFee: 3000, installLabel: "+Ongkos Rp 3.000", unit: "Botol", badge: "Pertamina", icon: "fa-oil-can", desc: "Pelumas Pertamina Prima XP berkualitas tinggi." },
       { id: 11, name: "Enduro Racing", category: "Oli", price: 82000, installFee: 3000, installLabel: "+Ongkos Rp 3.000", unit: "Botol", badge: "Racing", icon: "fa-oil-can", desc: "Oli Pertamina Enduro Racing untuk performa ekstra." },
-
-      // BAN DALAM
       { id: 12, name: "Ban Dalam Aspira", category: "Ban Dalam", price: 40000, installFee: 10000, installLabel: "+Ongkos Rp 10.000", unit: "Pcs", badge: "Ban Dalam", icon: "fa-circle-dot", desc: "Ban dalam motor merek Aspira kuat dan awet." },
       { id: 13, name: "Ban Dalam IRC", category: "Ban Dalam", price: 45000, installFee: 10000, installLabel: "+Ongkos Rp 10.000", unit: "Pcs", badge: "Top Brand", icon: "fa-circle-dot", desc: "Ban dalam motor merek IRC kualitas standar pabrikan." },
-
-      // KAMPAS BELAKANG
       { id: 14, name: "Kampas Belakang Kinoyama (Yamaha)", category: "Kampas Belakang", price: 40000, installFee: 10000, installLabel: "+Ongkos Rp 10rb-15rb", unit: "Set", badge: "Yamaha", icon: "fa-gears", desc: "Kampas rem belakang merek Kinoyama khusus motor Yamaha." },
       { id: 15, name: "Kampas Belakang Original YAMAHA", category: "Kampas Belakang", price: 50000, installFee: 10000, installLabel: "+Ongkos Rp 10rb-15rb", unit: "Set", badge: "Original YGP", icon: "fa-gears", desc: "Kampas rem belakang asli original YAMAHA." },
       { id: 16, name: "Kampas Belakang Kinoyama (Honda)", category: "Kampas Belakang", price: 35000, installFee: 10000, installLabel: "+Ongkos Rp 10rb-15rb", unit: "Set", badge: "Honda", icon: "fa-gears", desc: "Kampas rem belakang merek Kinoyama khusus motor Honda." },
       { id: 17, name: "Kampas Belakang Original HONDA", category: "Kampas Belakang", price: 40000, installFee: 10000, installLabel: "+Ongkos Rp 10rb-15rb", unit: "Set", badge: "Original AHM", icon: "fa-gears", desc: "Kampas rem belakang asli original HONDA presisi tinggi." },
-
-      // KAMPAS DEPAN
       { id: 18, name: "Kampas Depan Kinoyama (Semua Motor)", category: "Kampas Depan", price: 25000, installFee: 10000, installLabel: "+Ongkos Rp 10.000", unit: "Set", badge: "All Motor", icon: "fa-compact-disc", desc: "Kampas rem cakram depan merek Kinoyama untuk semua merek motor." }
     ];
 
     let activeCategory = "Semua";
     let cart = [];
-    let pendingAction = null; // { productId, actionType: 'cart' | 'wa' | 'checkout' }
+    let pendingAction = null;
 
     function formatRupiah(number) {
       return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(number);
@@ -519,17 +503,6 @@
         .replace(/'/g, "&#039;");
     }
 
-    function formatWaNumber(rawNumber) {
-      let digits = String(rawNumber || "").replace(/\D/g, "");
-      if (!digits) return "";
-      if (digits.startsWith("0")) {
-        digits = "62" + digits.slice(1);
-      } else if (digits.startsWith("8")) {
-        digits = "62" + digits;
-      }
-      return digits.length >= 9 ? digits : "";
-    }
-
     function openCustomerModal(productId, actionType) {
       const product = products.find(p => p.id === productId);
       const modal = document.getElementById("customer-verify-modal");
@@ -541,25 +514,26 @@
       const phoneInput = document.getElementById("verify-phone");
 
       pendingAction = { productId, actionType };
+      if (!modal || !nameInput || !phoneInput) return;
 
       nameInput.value = "";
       phoneInput.value = "";
 
-      if (product) {
+      if (product && productPreview && productNameEl && badgeEl) {
         productPreview.classList.remove("hidden");
         productNameEl.textContent = `${product.name} (${formatRupiah(product.price)})`;
         if (productIconEl) {
           productIconEl.className = `fa-solid ${product.icon || "fa-oil-can"} text-orange-500 text-sm shrink-0`;
         }
         badgeEl.textContent = actionType === "wa" ? "Tanya WA" : "+ Daftar";
-      } else if (actionType === "checkout") {
+      } else if (actionType === "checkout" && productPreview && productNameEl && badgeEl) {
         productPreview.classList.remove("hidden");
         productNameEl.textContent = `Daftar Belanja (${cart.reduce((s, i) => s + i.qty, 0)} item)`;
         if (productIconEl) {
           productIconEl.className = "fa-solid fa-cart-shopping text-orange-500 text-sm shrink-0";
         }
         badgeEl.textContent = "Kirim WA";
-      } else {
+      } else if (productPreview) {
         productPreview.classList.add("hidden");
       }
 
@@ -570,6 +544,7 @@
 
     function closeCustomerModal() {
       const modal = document.getElementById("customer-verify-modal");
+      if (!modal) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       pendingAction = null;
@@ -750,7 +725,7 @@
         return sum + (unitCost * item.qty);
       }, 0);
 
-      badge.textContent = totalQty;
+      if (badge) badge.textContent = totalQty;
       totalEl.textContent = formatRupiah(totalPrice);
 
       if (cart.length === 0) {
@@ -872,12 +847,14 @@
     }
 
     function toggleMobileMenu() {
-      document.getElementById("mobile-menu").classList.toggle("hidden");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (mobileMenu) mobileMenu.classList.toggle("hidden");
     }
 
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById("toast");
+      if (!toast) return;
       document.getElementById("toast-message").textContent = msg;
       toast.classList.remove("translate-y-10", "opacity-0");
       clearTimeout(toastTimeout);
