@@ -1,57 +1,45 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MasterData\BranchController;
+use App\Http\Controllers\MasterData\CategoryController;
+use App\Http\Controllers\MasterData\SparepartController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Beranda Company Profile
 Route::get('/', function () {
     return view('frontend.index');
 })->name('home');
 
-// Halaman Form Login Admin (selalu tampilkan form login & bersihkan sesi lama jika ada)
-Route::get('/login', function (Request $request) {
-    if (Auth::check()) {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-    }
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+});
 
-    return view('auth.login');
-})->name('login');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Proses Submit Login (Username & Password)
-Route::post('/login', function (Request $request) {
-    $credentials = $request->validate([
-        'username' => ['required', 'string'],
-        'password' => ['required', 'string'],
-    ]);
-
-    if (Auth::attempt($credentials)) {
-        $request->session()->regenerate();
-
-        return redirect('/dashboard');
-    }
-
-    return back()->withErrors([
-        'username' => 'Username atau password salah.',
-    ])->onlyInput('username');
-})->name('login.post');
-
-// Halaman Dashboard Kasir & Operasional (wajib login)
-Route::get('/dashboard', function () {
-    if (view()->exists('admin.dashboard')) {
+    Route::get('/dashboard', function () {
         return view('admin.dashboard');
-    }
+    })->name('dashboard');
 
-    return view('dashboard');
-})->middleware('auth')->name('dashboard');
+    Route::prefix('master-data')
+        ->name('master.')
+        ->middleware(['role:admin,kepala_teknik,kasir'])
+        ->group(function () {
+            Route::resource('branches', BranchController::class)
+                ->except(['show'])
+                ->middleware('permission:master.branches.manage');
 
-// Proses Logout
-Route::post('/logout', function (Request $request) {
-    Auth::logout();
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+            Route::resource('categories', CategoryController::class)
+                ->except(['show'])
+                ->middleware('permission:master.categories.manage');
 
-    return redirect()->route('login');
-})->name('logout');
+            Route::resource('spareparts', SparepartController::class)
+                ->except(['show'])
+                ->middleware('permission:master.spareparts.manage');
+
+            Route::post('spareparts/{sparepart}/stock', [SparepartController::class, 'adjustStock'])
+                ->name('spareparts.stock')
+                ->middleware('permission:master.spareparts.stock');
+        });
+});

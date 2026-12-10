@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Sparepart extends Model
 {
@@ -19,24 +19,24 @@ class Sparepart extends Model
         'description',
     ];
 
-    protected $casts = [
-        'cost_price' => 'decimal:2',
-        'selling_price' => 'decimal:2',
-        'install_fee' => 'decimal:2',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'cost_price' => 'float',
+            'selling_price' => 'float',
+            'install_fee' => 'float',
+        ];
+    }
 
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function branchStocks(): HasMany
+    public function branches(): BelongsToMany
     {
-        return $this->hasMany(BranchStock::class);
-    }
-
-    public function transactionItems(): HasMany
-    {
-        return $this->hasMany(TransactionItem::class);
+        return $this->belongsToMany(Branch::class, 'branch_stocks')
+            ->withPivot('stock')
+            ->withTimestamps();
     }
 }

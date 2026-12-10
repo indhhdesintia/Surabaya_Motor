@@ -17,56 +17,33 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string', 'max:100'],
+            'login' => ['required', 'string'],
             'password' => ['required', 'string'],
-        ], [
-            'username.required' => 'Username wajib diisi.',
-            'password.required' => 'Password wajib diisi.',
         ]);
 
-        $loginData = [
-            'username' => trim($credentials['username']),
-            'password' => $credentials['password'],
-        ];
+        $loginField = filter_var($credentials['login'], FILTER_VALIDATE_EMAIL)
+            ? 'email'
+            : 'username';
 
-        if (Auth::attempt($loginData, $request->boolean('remember'))) {
+        $remember = $request->boolean('remember');
+
+        if (Auth::attempt([$loginField => $credentials['login'], 'password' => $credentials['password']], $remember)) {
             $request->session()->regenerate();
 
-            $user = $request->user();
-
-            return match ($user?->role) {
-                'admin' => redirect()->route('admin.dashboard'),
-                'staff' => redirect()->route('staff.dashboard'),
-                default => $this->logoutUnauthorizedUser($request),
-            };
+            return redirect()->intended(route('dashboard'));
         }
 
         return back()
-            ->withErrors([
-                'username' => 'Username atau password salah.',
-            ])
-            ->onlyInput('username');
+            ->withErrors(['login' => 'Username/Email atau password tidak sesuai.'])
+            ->onlyInput('login');
     }
 
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
-    }
-
-    private function logoutUnauthorizedUser(Request $request): RedirectResponse
-    {
-        Auth::logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('login')->withErrors([
-            'username' => 'Role akun tidak dikenali. Hubungi admin.',
-        ]);
     }
 }
