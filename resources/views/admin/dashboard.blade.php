@@ -4,14 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>Sistem Operasional & Kasir - Surabaya Motor Ende</title>
-  <!-- Tailwind CSS -->
+  <title>Sistem Operasional &amp; Kasir - Surabaya Motor Ende</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <script>
@@ -52,7 +49,6 @@
 
   <div class="min-h-screen flex flex-col lg:flex-row">
     
-    <!-- ================= MOBILE HEADER ================= -->
     <header class="lg:hidden bg-brand-dark text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 border-b border-slate-800">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-md">
@@ -60,7 +56,7 @@
         </div>
         <div>
           <span class="font-display font-extrabold text-base tracking-tight block leading-none">SURABAYA <span class="text-orange-500">MOTOR</span></span>
-          <span class="text-[10px] text-slate-400 uppercase tracking-wider">Admin & Kasir Ende</span>
+          <span class="text-[10px] text-slate-400 uppercase tracking-wider">Admin &amp; Kasir Ende</span>
         </div>
       </div>
       <button type="button" onclick="toggleSidebar()" class="p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white">
@@ -70,8 +66,7 @@
 
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-30 hidden lg:hidden"></div>
 
-    <!-- ================= SIDEBAR NAVIGATION ================= -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-brand-dark text-slate-300 flex flex-col justify-between border-r border-slate-800 transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-brand-dark text-slate-300 flex flex-col justify-between border-r border-slate-800 transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 overflow-y-auto">
       <div>
         <div class="p-6 border-b border-slate-800/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
@@ -112,14 +107,30 @@
           <button type="button" onclick="switchTab('service')" id="nav-service" class="nav-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
             <div class="flex items-center gap-3">
               <i class="fa-solid fa-screwdriver-wrench w-5 text-center text-blue-400"></i>
-              <span>Servis & Work Order</span>
+              <span>Servis &amp; Work Order</span>
             </div>
             <span id="sidebar-active-service-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-blue-500/20 text-blue-400">0</span>
           </button>
+
+          <p class="px-3 pt-4 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Master Data (Database)</p>
+
+          <a href="{{ route('master.branches.index') }}" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <i class="fa-solid fa-code-branch w-5 text-center text-orange-400"></i>
+            <span>Data Cabang</span>
+          </a>
+
+          <a href="{{ route('master.categories.index') }}" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <i class="fa-solid fa-tags w-5 text-center text-amber-400"></i>
+            <span>Data Kategori</span>
+          </a>
+
+          <a href="{{ route('master.spareparts.index') }}" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <i class="fa-solid fa-warehouse w-5 text-center text-emerald-400"></i>
+            <span>Sparepart &amp; Stok Cabang</span>
+          </a>
         </nav>
       </div>
 
-      <!-- Footer Sidebar: Reset Data, Website Profil & Logout -->
       <div class="p-4 border-t border-slate-800/80 space-y-2.5">
         <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400">
           <strong class="text-orange-400 block mb-0.5"><i class="fa-solid fa-code-branch mr-1"></i>2 Cabang Ende</strong>
@@ -140,7 +151,6 @@
       </div>
     </aside>
 
-    <!-- ================= MAIN CONTENT AREA ================= -->
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -148,7 +158,10 @@
           <h1 id="page-title" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Dashboard Ringkasan</h1>
           <p id="page-subtitle" class="text-sm text-slate-500 mt-0.5">Pantau omzet harian bengkel, transaksi kasir, dan peringatan stok menipis antar cabang.</p>
         </div>
-        <div class="flex items-center gap-3 self-start sm:self-auto">
+        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <a href="{{ route('master.spareparts.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+            <i class="fa-solid fa-boxes-stacked"></i> Stok Cabang (DB)
+          </a>
           <div class="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-600 flex items-center gap-2">
             <i class="fa-regular fa-calendar text-orange-500"></i>
             <span id="current-date-display">Memuat tanggal...</span>
@@ -156,11 +169,7 @@
         </div>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- TAB 1: DASHBOARD RINGKASAN                                          -->
-      <!-- =================================================================== -->
       <section id="tab-dashboard" class="tab-content space-y-6">
-        
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">
@@ -181,7 +190,7 @@
               </div>
             </div>
             <p id="kpi-active-services" class="font-display text-2xl font-extrabold text-slate-900 mt-3">0 Motor</p>
-            <p class="text-xs text-slate-500 font-medium mt-1.5">Menunggu & Dikerjakan Mekanik</p>
+            <p class="text-xs text-slate-500 font-medium mt-1.5">Menunggu &amp; Dikerjakan Mekanik</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -207,7 +216,6 @@
           </div>
         </div>
 
-        <!-- Middle Row: Grafik & Peringatan Stok Menipis -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-6">
@@ -224,7 +232,6 @@
             </div>
           </div>
 
-          <!-- Notifikasi Stok Menipis -->
           <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
@@ -237,7 +244,6 @@
           </div>
         </div>
 
-        <!-- Bottom Row: Transaksi Terakhir -->
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
@@ -268,9 +274,6 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 2: MANAJEMEN INVENTORY                                          -->
-      <!-- =================================================================== -->
       <section id="tab-inventory" class="tab-content hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-col sm:flex-row gap-3 flex-1">
@@ -311,7 +314,7 @@
               <thead>
                 <tr class="bg-slate-900 text-slate-300 text-[11px] font-bold uppercase tracking-wider">
                   <th class="py-3.5 px-4">SKU</th>
-                  <th class="py-3.5 px-4">Nama Barang & Kategori</th>
+                  <th class="py-3.5 px-4">Nama Barang &amp; Kategori</th>
                   <th class="py-3.5 px-4">Harga Barang</th>
                   <th class="py-3.5 px-4">Ongkos Pasang</th>
                   <th class="py-3.5 px-4 text-center">Stok Cabang Ini</th>
@@ -325,9 +328,6 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 3: KASIR TOKO (POS DENGAN OTOMATIS HITUNG ONGKOS PASANG)        -->
-      <!-- =================================================================== -->
       <section id="tab-pos" class="tab-content hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 space-y-4">
@@ -380,7 +380,7 @@
                   </select>
                 </div>
 
-                <div class="grid grid-cols-1 sm:flex-row sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Nama Pelanggan</label>
                     <input type="text" id="pos-customer-name" placeholder="Pelanggan Umum" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-orange-500">
@@ -419,7 +419,7 @@
                 </div>
 
                 <button type="button" onclick="processPOSTransaction()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-receipt"></i> Selesaikan Transaksi & Cetak Nota
+                  <i class="fa-solid fa-receipt"></i> Selesaikan Transaksi &amp; Cetak Nota
                 </button>
               </div>
             </div>
@@ -427,9 +427,6 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 4: WORK ORDER SERVIS BENGKEL                                    -->
-      <!-- =================================================================== -->
       <section id="tab-service" class="tab-content hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-wrap gap-2">
@@ -450,9 +447,6 @@
     </main>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: TAMBAH / EDIT BARANG INVENTORY                               -->
-  <!-- ===================================================================== -->
   <div id="item-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeItemModal()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
     <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
@@ -522,9 +516,6 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: WORK ORDER SERVIS BENGKEL                                    -->
-  <!-- ===================================================================== -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeServiceModal()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
     <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
@@ -592,7 +583,7 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
           <span class="text-xs font-bold uppercase text-slate-600 block">1. Biaya Jasa Pengerjaan / Ongkos Pasang</span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input type="text" id="srv-service-desc" placeholder="Keterangan Jasa" value="Ongkos Pasang & Jasa Servis" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+            <input type="text" id="srv-service-desc" placeholder="Keterangan Jasa" value="Ongkos Pasang &amp; Jasa Servis" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm">
             <input type="number" id="srv-service-fee" oninput="updateServiceModalTotal()" min="0" value="13000" placeholder="Biaya Jasa (Rp)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold">
           </div>
           <p class="text-[11px] text-slate-500">*Referensi Ongkos: Oli Rp 3.000 | Ban Dalam Rp 10.000 | Kampas Depan Rp 10.000 | Kampas Belakang Rp 10.000 - 15.000</p>
@@ -608,7 +599,7 @@
         </div>
 
         <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 text-white">
-          <span class="text-sm font-semibold">Total Biaya Servis & Barang:</span>
+          <span class="text-sm font-semibold">Total Biaya Servis &amp; Barang:</span>
           <span id="srv-modal-total" class="font-display font-extrabold text-xl text-orange-400">Rp 0</span>
         </div>
 
@@ -620,16 +611,13 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: STRUK NOTA DIGITAL                                           -->
-  <!-- ===================================================================== -->
   <div id="receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeReceiptModal()" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm no-print"></div>
     <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
       <div id="print-area" class="font-mono text-xs text-slate-800 space-y-3">
         <div class="text-center border-b-2 border-dashed border-slate-300 pb-3">
           <h2 class="font-sans font-extrabold text-lg text-slate-900 tracking-tight">SURABAYA MOTOR</h2>
-          <p class="text-[11px] text-slate-500">Pusat Servis & Suku Cadang Motor Ende</p>
+          <p class="text-[11px] text-slate-500">Pusat Servis &amp; Suku Cadang Motor Ende</p>
           <p class="text-[10px] text-slate-400">Jl. Gatot Subroto, Ende Timur | WA: +62 812-4641-5343</p>
         </div>
         <div id="receipt-meta" class="space-y-1 text-[11px] border-b border-dashed border-slate-300 pb-2.5"></div>
@@ -653,7 +641,6 @@
     </div>
   </div>
 
-  <!-- MODAL KONFIRMASI RESET -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeResetModal()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
     <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
@@ -1035,6 +1022,9 @@
     }
 
     function deleteInventoryItem(id) {
+      const target = inventory.find(i => i.id === id);
+      const label = target ? target.name : 'barang ini';
+      if (!confirm(`Yakin ingin menghapus ${label} dari daftar inventory?`)) return;
       inventory = inventory.filter(i => i.id !== id);
       saveData();
       refreshAllViews();
@@ -1292,7 +1282,7 @@
                 <button type="button" onclick="openServiceModal('${srv.id}')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">Edit / Tambah Part</button>
                 <button type="button" onclick="openServiceReceipt('${srv.id}')" class="py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-xs">Nota / WA</button>
               </div>
-              ${srv.status !== 'Diambil' ? `<button type="button" onclick="completeAndPayService('${srv.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold text-xs">Selesai & Masuk Omzet</button>` : ''}
+              ${srv.status !== 'Diambil' ? `<button type="button" onclick="completeAndPayService('${srv.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold text-xs">Selesai &amp; Masuk Omzet</button>` : ''}
             </div>
           </div>
         `;

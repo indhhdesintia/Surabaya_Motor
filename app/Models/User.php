@@ -52,4 +52,36 @@ class User extends Authenticatable
     {
         return $this->role === 'staff';
     }
+
+    public function hasRole(string|array $roles): bool
+    {
+        $roleList = is_array($roles) ? $roles : explode(',', $roles);
+        $roleList = array_map('trim', $roleList);
+
+        return in_array($this->role, $roleList, true);
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        $rolePermissions = [
+            'kepala_teknik' => [
+                'master.branches.manage',
+                'master.categories.manage',
+                'master.spareparts.manage',
+                'master.spareparts.stock',
+            ],
+            'kasir' => [
+                'master.spareparts.stock',
+            ],
+            'staff' => [
+                'master.spareparts.stock',
+            ],
+        ];
+
+        return in_array($permission, $rolePermissions[$this->role] ?? [], true);
+    }
 }
