@@ -18,7 +18,6 @@
         <a href="#tentang" class="text-slate-300 hover:text-orange-400 transition-colors">Tentang & Mekanik</a>
         <a href="#layanan" class="text-slate-300 hover:text-orange-400 transition-colors">Layanan & Jasa</a>
         <a href="#katalog" class="text-slate-300 hover:text-orange-400 transition-colors">Katalog & Harga</a>
-        <a href="#booking" class="text-slate-300 hover:text-orange-400 transition-colors">Booking Servis</a>
         <a href="#kontak" class="text-slate-300 hover:text-orange-400 transition-colors">Kontak</a>
       </nav>
 
