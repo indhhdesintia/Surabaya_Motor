@@ -26,11 +26,7 @@
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-            <a href="#booking" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-base shadow-lg shadow-orange-500/30 transition-all flex items-center justify-center gap-2">
-              <i class="fa-solid fa-calendar-check"></i>
-              Booking Servis Sekarang
-            </a>
-            <a href="#katalog" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-base border border-slate-700 transition-all flex items-center justify-center gap-2">
+              <a href="#katalog" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-base border border-slate-700 transition-all flex items-center justify-center gap-2">
               <i class="fa-solid fa-boxes-stacked text-orange-400"></i>
               Lihat Daftar Harga &amp; Barang
             </a>
@@ -310,119 +306,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ================= FORMULIR BOOKING SERVIS ================= -->
-  <section id="booking" class="py-16 lg:py-24 bg-brand-dark text-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <span class="text-orange-400 font-bold text-xs uppercase tracking-widest">Reservasi Online</span>
-              <h2 class="font-display text-3xl font-extrabold mt-2">Booking Servis Motor</h2>
-              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                Jadwalkan servis motor Anda di Surabaya Motor Ende. Anda juga dapat memilih mekanik yang diinginkan.
-              </p>
-
-              <div class="mt-6 space-y-3 text-xs text-slate-300">
-                <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                  <strong class="text-orange-400 block mb-1">Jam Buka: 08.00 – 18.00 WITA</strong>
-                  Pengerjaan yang belum tuntas tetap kami selesaikan hingga selesai.
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-8 p-4 rounded-2xl bg-slate-800/70 border border-slate-700 text-xs text-slate-300">
-              <i class="fa-solid fa-circle-info text-orange-400 mr-1"></i> Melayani hampir semua jenis motor harian (kecuali moge/motor keluaran terbaru sistem khusus).
-            </div>
-          </div>
-
-          <div class="lg:col-span-7">
-            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nama Lengkap *</label>
-                  <input type="text" id="book-name" required placeholder="Contoh: Rian Hidayat" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nomor WhatsApp *</label>
-                  <input type="tel" id="book-wa" required placeholder="0821-xxxx-xxxx" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm">
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Jenis / Tipe Motor *</label>
-                  <input type="text" id="book-bike" required placeholder="Contoh: Honda Beat / Yamaha Mio" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Pilih Layanan Servis *</label>
-                  <select id="book-service" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm">
-                    <option value="Ganti Oli Mesin (+Ongkos Rp 3.000)">Ganti Oli Mesin (+Ongkos Rp 3.000)</option>
-                    <option value="Ganti Ban Dalam / Tambal Ban (+Ongkos Rp 10.000)">Ganti Ban Dalam / Tambal Ban (+Ongkos Rp 10.000)</option>
-                    <option value="Ganti Kampas Rem Depan / Belakang">Ganti Kampas Rem Depan / Belakang</option>
-                    <option value="Servis Ringan & Perawatan Harian">Servis Ringan &amp; Perawatan Harian</option>
-                    <option value="Perbaikan Mesin / Kelistrikan / Pengapian">Perbaikan Mesin / Kelistrikan / Pengapian</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Tanggal Kedatangan *</label>
-                  <input type="date" id="book-date" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Jam Kedatangan *</label>
-                  <select id="book-time" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm">
-                    <option value="08:30 WITA">08:30 WITA (Pagi)</option>
-                    <option value="10:30 WITA">10:30 WITA (Pagi)</option>
-                    <option value="13:30 WITA">13:30 WITA (Siang)</option>
-                    <option value="16:00 WITA">16:00 WITA (Sore)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Keluhan Motor / Pilihan Mekanik</label>
-                <textarea id="book-notes" rows="3" placeholder="Jelaskan keluhan motor Anda atau tulis jika ingin ditangani mekanik tertentu (Mas Omas, Mas Ali, Mas Miki, Mas Maher, Kak Jo)..." class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-orange-500 text-sm"></textarea>
-              </div>
-
-              <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-base shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                Kirim Booking Servis via WhatsApp
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MODAL BUKTI STRUK BOOKING ================= -->
-  <div id="booking-receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeBookingReceiptModal()" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
-    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-      <div class="font-mono text-xs text-slate-800 space-y-3">
-        <div class="text-center border-b-2 border-dashed border-slate-300 pb-3">
-          <h3 class="font-sans font-extrabold text-lg text-slate-900">SURABAYA MOTOR</h3>
-          <p class="text-[11px] text-slate-500">Bukti Struk Booking Servis - Ende</p>
-        </div>
-        <div id="booking-receipt-body" class="space-y-1.5 text-[11px]"></div>
-      </div>
-
-      <div class="mt-5 pt-4 border-t border-slate-200 grid grid-cols-2 gap-2.5">
-        <a id="booking-receipt-wa-link" href="#" target="_blank" rel="noopener noreferrer"
-           class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center">
-          Buka WhatsApp
-        </a>
-        <button type="button" onclick="closeBookingReceiptModal()"
-                class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= DRAWER KERANJANG BELANJA ================= -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
